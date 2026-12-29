@@ -1,7 +1,6 @@
 package io.github.darlene.algorithms.huffman;
 
 
-// Import exceptions
 import io.github.darlene.exception.CompressionException;
 import io.github.darlene.exception.FileNotFoundException;
 import io.github.darlene.exception.DecompressionException;
@@ -9,7 +8,6 @@ import io.github.darlene.exception.DecompressionException;
 
 
 
-// Importing necessary libraries
 import java.io.FileOutputStream;
 import java.io.FileInputStream;
 import java.nio.file.Files;
@@ -39,38 +37,20 @@ public class HuffmanStrategy implements CompressionStrategy {
 
 
     @Override
-    // Compress strategy
-    /*
-    * 1. Read data from the source file
-    * 2. Analyze frequencies using the methods in frequency analyzer
-    * 3. Build tree using HuffmanTree method
-    * 4. Encode data
-    * 5. Convert bits to bytes
-    * 6. Write to destination file
-    * 7. Calculate the metrics
-    * 8. Set the success status.
-    *
-    * // It is important to handle file exceptions.
-    * */
     public void compressFile(String sourceFilePath, String destinationFilePath, int compressionLevel) {
         startTime = System.currentTimeMillis();
-        // Read the source file to byte array
         try{
             Path sourceFile = Paths.get(sourceFilePath);
             byte [] fileData = Files.readAllBytes(sourceFile);
 
-            // Analyze the frequencies
             FrequencyAnalyzer analyzer = new FrequencyAnalyzer(fileData);
             Map<Byte, Integer> frequencies = analyzer.getFrequencyTable();
 
-            // Build  tree using the huffman tree class
             HuffmanTree huffmanTree = new HuffmanTree(frequencies);
 
-            // Encode data using huffman encoder to get the encoded bit string
             HuffmanEncoder encoder = new HuffmanEncoder(huffmanTree);
             String encodedBitString = encoder.encode(fileData);
 
-            // Converting string to byte array to get original file size
             BitStreamHandler handler = new BitStreamHandler("");
             byte [] compressedBytes = handler.stringToBitArray(encodedBitString);
             int paddingInfo = handler.getPaddingInfo();
@@ -80,11 +60,10 @@ public class HuffmanStrategy implements CompressionStrategy {
             dataOut.writeInt(paddingInfo);
             dataOut.write(compressedBytes);
 
-            // Calculating the metrics
             this.originalFileSize = fileData.length;
             this.compressedFileSize = compressedBytes.length;
 
-            dataOut.close(); // Close the reader stream because we are done reading and to avoid memory leaks.
+            dataOut.close();
             compressionSuccessStatus = true;
 
         } catch (FileNotFoundException e){
@@ -152,37 +131,28 @@ public class HuffmanStrategy implements CompressionStrategy {
     public void decompressFile(String sourceFilePath, String destinationFilePath) {
         startTime = System.currentTimeMillis();
         try{
-            // Open input stread from the source file (Compressed file in this case)
             FileInputStream fileInputStream = new FileInputStream(sourceFilePath);
             DataInputStream dataIn = new DataInputStream(fileInputStream);
 
-            // Read the padding info
             int paddingInfo = dataIn.readInt();
-            // Deserialize the huffman tree
             HuffmanTreeSerializer treeSerializer = new HuffmanTreeSerializer();
             HuffmanNode root = treeSerializer.deserializeTree(dataIn);
-            //Read the rest of the data as byte array
             byte [] compressedBytes = dataIn.readAllBytes();
             dataIn.close();
 
-            // Converts bytes back to bit string
-            // So the path is bits to string (bitString) to original bytes
             BitStreamHandler handler = new BitStreamHandler("");
             String bitString = handler.bitArrayToString(compressedBytes, paddingInfo);
 
-            // Decode the bit string using huffman decoder
-            HuffmanTree tree = new HuffmanTree(); // Dummy tree just for the root
+            HuffmanTree tree = new HuffmanTree();
             tree.setRoot(root);
             HuffmanDecoder decoder = new HuffmanDecoder(tree, bitString);
-            decoder.decode(); // Calling the decode object method which is non-static.
+            decoder.decode();
             byte [] decodedData = decoder.getDecodedData();
 
-            // Write the decoded data to the destination file
             FileOutputStream fileOutputStream = new FileOutputStream(destinationFilePath);
             fileOutputStream.write(decodedData);
             fileOutputStream.close();
 
-            // Calculation of the metrics
             originalFileSize = decodedData.length;
             compressedFileSize = compressedBytes.length;
             decompressionSuccessStatus = true;

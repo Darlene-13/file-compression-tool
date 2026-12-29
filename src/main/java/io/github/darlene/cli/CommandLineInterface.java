@@ -15,7 +15,7 @@ public class CommandLineInterface {
            return;
         }
 
-        String command = args[0]; // First argument is the command
+        String command = args[0];
 
         if (command.equals("compress")){
             handleCompress(args);
@@ -39,15 +39,14 @@ public class CommandLineInterface {
 
     private void handleCompress(String[] args) {
         try{
-            String sourceFile = getArgumentValue(args, "-f"); // -f for file
-            String destFile = getArgumentValue(args, "=o"); // -o for output
+            String sourceFile = getArgumentValue(args, "-f");
+            String destFile = getArgumentValue(args, "=o");
             CompressionFormat format = getArgumentValue(args, "-m");
 
             System.out.println("Missing required arguments");
             System.out.println("Usage: compress -f <source> -o <output> -a <algorithm>");
             return;
 
-            // Create manager and compress
         } catch (CompressionException e){
             throw new CompressionException(e.getMessage());
 

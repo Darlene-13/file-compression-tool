@@ -10,7 +10,6 @@ public class HuffmanDecoder {
     private String encodedData;
     private List<Byte> decodedData;
 
-    // Constructor
     public HuffmanDecoder(HuffmanTree tree, String encodedData){
         this.root = tree.getRoot();
         this.encodedData = encodedData;
@@ -18,9 +17,7 @@ public class HuffmanDecoder {
     }
 
     public void decode(){
-        // Empty list to store decoded bytes
         HuffmanNode currentNode = root;
-        // For each bit in encoded data
         for (char bit: encodedData.toCharArray()){
             if (bit == '0'){
                 currentNode = currentNode.getLeft();
@@ -29,10 +26,9 @@ public class HuffmanDecoder {
                     currentNode = currentNode.getRight();
                 }
             }
-            // Check if we have reached the leaf
             if(currentNode.isLeaf()){
-                this.decodedData.add(currentNode.getSymbol()); // Populating the decodedData arrayList
-                currentNode = root; // Reset to root for next byte
+                this.decodedData.add(currentNode.getSymbol());
+                currentNode = root;
             }
 
         }

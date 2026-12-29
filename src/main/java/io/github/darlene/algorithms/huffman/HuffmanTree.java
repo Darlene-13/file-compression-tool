@@ -19,10 +19,9 @@ public class HuffmanTree {
     public HuffmanTree(Map<Byte, Integer> frequencies){
         this.frequencies = frequencies;
         this.root = null;
-        buildTree(); // Build the tree upon initialization
+        buildTree();
     }
 
-    // Methods to build the tree, get the root, etc. would go here
     public HuffmanNode getRoot(){
         return this.root;
     }
@@ -34,28 +33,12 @@ public class HuffmanTree {
         return this.frequencies;
     }
 
-    // New priority queue to store the node frequencies in order
-    /*
-    PriorityQueue<HuffmanNode> queue = new PriorityQueue<>(new Comparator<HuffmanNode>()
-    {
-        @Override
-        public int compare(HuffmanNode node1, HuffmanNode node2){
-            return Integer.compare(node1.getFrequency(), node2.getFrequency());
-        }
-    });
-    */
-
-    // Using a lambda queue which is much cleaner
-
-    // Looping through the frequencies map to add nodes to the priority queue
     public void buildTree(){
-        // Edge case1: In case of an empty frequency map
         if(frequencies == null || frequencies.isEmpty()){
             root = new HuffmanNode((byte)0,0);
-            return; // Return a dummy node
+            return;
         }
 
-        // Edge case 2: In case of a single unique byte in the frequency map
         if( frequencies.size() == 1){
             byte singleByte = frequencies.keySet().iterator().next();
             int frequency = frequencies.get(singleByte);
@@ -67,7 +50,7 @@ public class HuffmanTree {
         }
 
         PriorityQueue<HuffmanNode> queue = new PriorityQueue<>((n1, n2) ->
-        Integer.compare(n1.getFrequency(), n2.getFrequency())); // Using a lambda queue which is much cleaner, it is a local variable now.
+        Integer.compare(n1.getFrequency(), n2.getFrequency()));
 
 
         for (Map.Entry<Byte, Integer> entry: frequencies.entrySet()){
@@ -75,7 +58,6 @@ public class HuffmanTree {
             queue.add(node);
         }
 
-        // Building the tree
         while (queue.size() > 1){
             HuffmanNode left = queue.poll();
             HuffmanNode right = queue.poll();

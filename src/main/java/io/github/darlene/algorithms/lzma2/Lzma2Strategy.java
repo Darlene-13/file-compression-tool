@@ -1,4 +1,3 @@
-// Lempel–Ziv–Markov chain Algorithm 2
 package io.github.darlene.algorithms.lzma2;
 
 import io.github.darlene.core.CompressionStrategy;

@@ -1,5 +1,3 @@
-// This file is the creator of objects, it centralizes objects creation logic.
-// It creates the different compression strategies based on the formats
 package io.github.darlene.factory;
 
 

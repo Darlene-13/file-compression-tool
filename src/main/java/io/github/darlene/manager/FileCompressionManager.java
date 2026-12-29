@@ -1,6 +1,3 @@
-// This ile is meant to coordinate multiple components to accomplish a task
-// It is important in the occasion that the application needs to get the user input, detect file type, get the right algorithm, call compress/ decompress, handler errors , track progress, display results etc,,
-
 package io.github.darlene.manager;
 
 
@@ -21,7 +18,6 @@ public class FileCompressionManager {
     private CompressionStrategy lastCompressionStrategy;
     private CompressionStrategy lastDecompressionStrategy;
 
-    // Constructor
     public FileCompressionManager(int defaultCompressionLevel){
         this.compressionLevel = defaultCompressionLevel;
         this.lastCompressionStrategy = null;
@@ -36,7 +32,6 @@ public class FileCompressionManager {
             CompressionStrategy strategy = CompressionStrategyFactory.getStrategy(format);
             strategy.compressFile(sourceFile, destFile, compressionLevel);
 
-            // Store the strateg for later reference
             this.lastCompressionStrategy = strategy;
             strategy.displayCompressionDetails();
             return strategy.getCompressionSuccessStatus();
@@ -48,16 +43,10 @@ public class FileCompressionManager {
 
     public boolean decompression(String sourceFile, String destFile, CompressionFormat format) throws IOException {
         try{
-            // Detect fromat from file extension....optional skipping for now
-            // Getting strategy from factory
             CompressionStrategy strategy = CompressionStrategyFactory.getStrategy(format);
-            // Call the strategy's decompress
             strategy.decompressFile(sourceFile, destFile);
-            // Store the strategy for later reference
             this.lastDecompressionStrategy = strategy;
-            // Display the decompression results
             strategy.displayDecompressionDetails();
-            // Display the success state
             return strategy.getDecompressionSuccessStatus();
         }catch (DecompressionException e){
             throw new DecompressionException("Decompression error occured in the file: \" + name, cause");
